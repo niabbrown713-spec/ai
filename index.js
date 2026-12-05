@@ -4,14 +4,14 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middleware to parse JSON bodies if needed
 app.use(express.json());
-
-// Serve all static files (your HTML, CSS, client-side JS if separate) from the current directory
 app.use(express.static(path.join(__dirname)));
 
-// Optional: A backend endpoint if you want your server to talk to Ollama securely
-// (e.g., to avoid browser CORS issues)
+// Explicitly send index.html when visiting the root URL
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
+
 app.post('/api/chat', async (req, res) => {
     try {
         const ollamaResponse = await fetch('http://localhost:11434/api/chat', {
@@ -27,6 +27,12 @@ app.post('/api/chat', async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`Server is running! Open your browser at: http://localhost:${PORT}`);
-});
+// Only listen locally; Vercel handles the server lifecycle in production
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+    });
+}
+
+// Required for Vercel serverless deployment
+module.exports = app;
