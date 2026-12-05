@@ -1442,6 +1442,7 @@ a = document.createElement('a');
 a.href = url;
 let filename = prompt('Enter a name for your chat export file');
 a.download = `${filename || 'justniaas-ai-chats'}.json`;
+if filename === null { return; }
 document.body.append(a);
 a.click();
 a.remove();
