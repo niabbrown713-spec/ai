@@ -1,13 +1,15 @@
 {
-  "name": "prism-browser",
+  "name": "justniaa-ai",
   "version": "1.0.0",
-  "description": "Prism — justniaaOS private HTML proxy browser",
+  "description": "justniaa's personal local AI space",
   "main": "index.js",
   "scripts": {
-    "start": "node --max-http-header-size=65536 index.js"
+    "start": "node index.js"
   },
   "dependencies": {
-    "express": "^4.21.2",
-    "http-proxy-middleware": "^3.0.3"
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18.x"
   }
 }
