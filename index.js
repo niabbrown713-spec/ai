@@ -5,12 +5,9 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname)));
 
-// Explicitly send index.html when visiting the root URL
-app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'));
-});
+// Serve static files when running locally
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.post('/api/chat', async (req, res) => {
     try {
@@ -27,12 +24,10 @@ app.post('/api/chat', async (req, res) => {
     }
 });
 
-// Only listen locally; Vercel handles the server lifecycle in production
 if (process.env.NODE_ENV !== 'production') {
     app.listen(PORT, () => {
         console.log(`Server running at http://localhost:${PORT}`);
     });
 }
 
-// Required for Vercel serverless deployment
 module.exports = app;
